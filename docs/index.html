@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xcodex | Agence de Développement Logiciel, Web & Mobile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS pour envoyer des emails directement -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Initialiser EmailJS avec votre User ID PUBLIC
+        emailjs.init('WOmGrIYjLDN9CU2G_'); // Ceci est une clé de test, remplacez par la vôtre
+    </script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+        }
+        
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        .hero-gradient { 
+            background: radial-gradient(ellipse at top, #1e293b 0%, #0f172a 70%);
+        }
+        
+        .card-blur { 
+            background: rgba(30, 41, 59, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.08); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .tech-tag {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 4px 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Animation de transition entre pages */
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Style pour la page catalogue */
+        .catalogue-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            min-height: 40vh;
+        }
+        
+        /* Modal pour les détails du projet */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Styles pour les messages de formulaire */
+        .input-valid { border-color: #10b981 !important; }
+        .input-invalid { border-color: #ef4444 !important; }
+        
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation améliorée -->
+    <nav class="fixed w-full z-50 card-blur px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-tighter">
+            <span class="gradient-text">XCODEX</span>
+            <span class="text-white">.</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+            <a href="#accueil" class="nav-link hover:text-blue-400 transition">Accueil</a>
+            <a href="#services" class="nav-link hover:text-blue-400 transition">Services</a>
+            <a href="#portfolio" class="nav-link hover:text-blue-400 transition">Portfolio</a>
+            <a href="#process" class="nav-link hover:text-blue-400 transition">Notre Méthode</a>
+            <a href="#contact" class="bg-blue-600 px-6 py-3 rounded-full hover:bg-blue-700 transition transform hover:scale-105 shadow-lg shadow-blue-500/20">
+                <i class="fas fa-rocket mr-2"></i>Démarrer
+            </a>
+        </div>
+        
+        <!-- Menu mobile -->
+        <button id="mobileMenuBtn" class="md:hidden text-xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/70" onclick="toggleMobileMenu()"></div>
+        <div class="absolute right-0 top-0 h-full w-64 card-blur p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="gradient-text text-xl font-bold">XCODEX</span>
+                <button onclick="toggleMobileMenu()" class="text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-6">
+                <a href="#accueil" class="block hover:text-blue-400 transition" onclick="toggleMobileMenu()">Accueil</a>
+                <a href="#services" class="block hover:text-blue-400 transition" onclick="toggleMobileMenu()">Services</a>
+                <a href="#portfolio" class="block hover:text-blue-400 transition" onclick="toggleMobileMenu()">Portfolio</a>
+                <a href="#process" class="block hover:text-blue-400 transition" onclick="toggleMobileMenu()">Notre Méthode</a>
+                <a href="#contact" class="block bg-blue-600 px-6 py-3 rounded-lg hover:bg-blue-700 transition text-center mt-8">
+                    <i class="fas fa-rocket mr-2"></i>Contact
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Catalogue (masquée par défaut) -->
+    <div id="cataloguePage" class="hidden">
+        <section class="catalogue-header flex items-center justify-center pt-24 pb-16 px-6">
+            <div class="max-w-6xl text-center">
+                <button onclick="goBack()" class="absolute left-6 top-24 text-gray-400 hover:text-white transition mb-8 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i> Retour
+                </button>
+                
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Catalogue des Projets</h1>
+                <p class="text-gray-300 text-xl max-w-3xl mx-auto">
+                    Explorez l'ensemble de nos réalisations. Chaque projet raconte une histoire d'innovation et d'excellence.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-7xl mx-auto">
+            <!-- Filtres -->
+            <div class="mb-12">
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <button class="filter-btn-cat px-6 py-3 rounded-full bg-blue-600 text-white font-medium transition hover:bg-blue-700 active" data-filter="all">
+                        Tous les projets
+                    </button>
+                    <button class="filter-btn-cat px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="web">
+                        Développement Web
+                    </button>
+                    <button class="filter-btn-cat px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="mobile">
+                        Applications Mobile
+                    </button>
+                    <button class="filter-btn-cat px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="software">
+                        Logiciels
+                    </button>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <div class="text-gray-400">
+                        <span id="projectCount">12</span> projets disponibles
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <input type="text" id="searchProjects" placeholder="Rechercher un projet..." 
+                               class="bg-slate-800 border border-gray-700 px-4 py-2 rounded-lg focus:outline-none focus:border-blue-500">
+                        <select id="sortProjects" class="bg-slate-800 border border-gray-700 px-4 py-2 rounded-lg focus:outline-none focus:border-blue-500">
+                            <option value="recent">Plus récents</option>
+                            <option value="oldest">Plus anciens</option>
+                            <option value="name">Par nom</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille complète des projets -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="fullProjectsGrid">
+                <!-- Les projets seront ajoutés dynamiquement ici -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="flex justify-center mt-16">
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-gray-300 hover:bg-blue-600 hover:text-white transition">1</button>
+                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-gray-300 hover:bg-blue-600 hover:text-white transition">2</button>
+                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-gray-300 hover:bg-blue-600 hover:text-white transition">3</button>
+                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-gray-300 hover:bg-blue-600 hover:text-white transition">Suivant</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Principale (visible par défaut) -->
+    <div id="mainPage" class="page-transition">
+        <!-- Hero Section -->
+        <section id="accueil" class="min-h-screen flex items-center justify-center text-center px-4 hero-gradient pt-20">
+            <div class="max-w-6xl">
+                <div class="floating mb-8">
+                    <div class="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+                        <i class="fas fa-star mr-2"></i>Agence de développement 
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-8 leading-tight">
+                    <span class="block">Nous créons</span>
+                    <span class="gradient-text">l'innovation digitale</span>
+                </h1>
+                
+                <p class="text-gray-300 text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Spécialistes en développement de solutions logicielles sur-mesure, 
+                    applications mobiles performantes et architectures web évolutives.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <button onclick="showCatalogue()" class="group bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 shadow-xl shadow-blue-500/30 flex items-center">
+                        <i class="fas fa-eye mr-3"></i>
+                        Découvrir nos réalisations
+                    </button>
+                    <a href="#contact" class="group border-2 border-gray-600 hover:border-white px-10 py-5 rounded-xl font-bold transition-all duration-300 hover:bg-white/5 flex items-center">
+                        <i class="fas fa-calendar-check mr-3"></i>
+                        Consultation gratuite
+                    </a>
+                </div>
+                
+                <!-- Statistiques -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-gray-800/50">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2">100%</div>
+                        <div class="text-gray-400 text-sm">Satisfaction client</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-purple-400 mb-2">10+</div>
+                        <div class="text-gray-400 text-sm">Technologies maîtrisées</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-amber-400 mb-2">24/7</div>
+                        <div class="text-gray-400 text-sm">Support technique</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-28 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Nos Expertises</h2>
+                <p class="text-gray-400 text-xl max-w-3xl mx-auto">
+                    Nous accompagnons les entreprises dans leur transformation digitale avec des solutions sur-mesure
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-blur p-10 rounded-2xl project-card group">
+                    <div class="w-16 h-16 rounded-xl bg-blue-500/10 flex items-center justify-center mb-8 group-hover:bg-blue-500/20 transition">
+                        <i class="fas fa-code text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Développement Web</h3>
+                    <p class="text-gray-400 mb-6">
+                        Applications web performantes, plateformes E-commerce, solutions SaaS et sites vitrines optimisés pour le SEO et la conversion.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">React</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Vue.js</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Node.js</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Laravel</span>
+                    </div>
+                    <a href="#" class="text-blue-400 font-semibold hover:text-blue-300 transition flex items-center">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="card-blur p-10 rounded-2xl project-card group">
+                    <div class="w-16 h-16 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-8 group-hover:bg-emerald-500/20 transition">
+                        <i class="fas fa-mobile-alt text-2xl text-emerald-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Applications Mobile</h3>
+                    <p class="text-gray-400 mb-6">
+                        Applications iOS et Android natives ou cross-platform (Flutter/React Native) offrant une expérience utilisateur fluide et intuitive.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Flutter</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">React Native</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Swift</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Kotlin</span>
+                    </div>
+                    <a href="#" class="text-emerald-400 font-semibold hover:text-emerald-300 transition flex items-center">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="card-blur p-10 rounded-2xl project-card group">
+                    <div class="w-16 h-16 rounded-xl bg-purple-500/10 flex items-center justify-center mb-8 group-hover:bg-purple-500/20 transition">
+                        <i class="fas fa-layer-group text-2xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Logiciels Métiers</h3>
+                    <p class="text-gray-400 mb-6">
+                        Solutions ERP, CRM et automatisation de processus sur-mesure pour optimiser votre productivité et digitaliser vos opérations.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">.NET</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Java</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Python</span>
+                        <span class="tech-tag px-3 py-1 rounded-full text-xs">Docker</span>
+                    </div>
+                    <a href="#" class="text-purple-400 font-semibold hover:text-purple-300 transition flex items-center">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section - Améliorée -->
+        <section id="portfolio" class="py-28 px-6 bg-gradient-to-b from-slate-900/30 to-transparent">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Notre Portfolio</h2>
+                    <p class="text-gray-400 text-xl max-w-3xl mx-auto mb-12">
+                        Découvrez nos réalisations les plus marquantes et laissez-vous inspirer
+                    </p>
+                    
+                    <!-- Filtres de catégories -->
+                    <div class="flex flex-wrap justify-center gap-4 mb-12">
+                        <button class="filter-btn px-6 py-3 rounded-full bg-blue-600 text-white font-medium transition hover:bg-blue-700 active" data-filter="all">
+                            Tous les projets
+                        </button>
+                        <button class="filter-btn px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="web">
+                            Développement Web
+                        </button>
+                        <button class="filter-btn px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="mobile">
+                            Applications Mobile
+                        </button>
+                        <button class="filter-btn px-6 py-3 rounded-full bg-slate-800 text-gray-300 font-medium transition hover:bg-slate-700" data-filter="software">
+                            Logiciels
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Grille de projets -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                    
+                    <!-- Projet 1 -->
+                    <div class="project-card card-blur rounded-2xl overflow-hidden" data-category="mobile">
+                        <div class="relative h-64 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
+                                <div class="text-center p-6">
+                                    <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-users text-2xl text-white"></i>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">WASTENO</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 rounded-full bg-blue-500 text-xs font-medium">MOBILE</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">wasteno — application d'environnement</h3>
+                            <p class="text-gray-400 mb-6">
+                                Mobile app for waste management with backend logic, database design, and Firebase integration to optimize collection and monitoring.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">java</span>
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">xml</span>
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">Firebase</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <button onclick="openProjectDetails('wasteno')" class="text-blue-400 font-semibold hover:text-blue-300 transition flex items-center group">
+                                    Étude de cas complète
+                                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </button>
+                                <span class="text-sm text-gray-500">4 mois • 2 développeurs</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Projet 2 -->
+                    <div class="project-card card-blur rounded-2xl overflow-hidden" data-category="web">
+                        <div class="relative h-64 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
+                                <div class="text-center p-6">
+                                    <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-chart-line text-2xl text-white"></i>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">COURS++</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500 text-xs font-medium">WEB</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">COURS++ — CROSS Plateforme B2B</h3>
+                            <p class="text-gray-400 mb-6">
+                                Concept and implementation of an Algerian platform to provide remote learning with teacher–student interaction and multi-language support in Flutter.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">DART+FLUTTER</span>
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">FIREBASE</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <button onclick="openProjectDetails('coursplus')" class="text-blue-400 font-semibold hover:text-blue-300 transition flex items-center group">
+                                    Étude de cas complète
+                                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Projet 3 -->
+                    <div class="project-card card-blur rounded-2xl overflow-hidden" data-category="software">
+                        <div class="relative h-64 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                                <div class="text-center p-6">
+                                    <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-cogs text-2xl text-white"></i>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">IDS BAGS</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 rounded-full bg-purple-500 text-xs font-medium">LOGICIEL</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">IDS BAGSS — ECOMMERCE FULL APP</h3>
+                            <p class="text-gray-400 mb-6">
+                                Architected and implemented a full-stack e-commerce platform focused on bags, leveraging React for the frontend, Django REST API for backend services, and PostgreSQL for secure and scalable data management.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">REACT</span>
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">Python/DJANGO</span>
+                                <span class="tech-tag px-3 py-1 rounded-full text-xs">POSTGRESQL Server</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <button onclick="openProjectDetails('idsbags')" class="text-blue-400 font-semibold hover:text-blue-300 transition flex items-center group">
+                                    Étude de cas complète
+                                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </button>
+                                <span class="text-sm text-gray-500">1 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-16">
+                    <button onclick="showCatalogue()" class="inline-flex items-center px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 transition hover:scale-105 shadow-xl shadow-blue-500/30 font-bold text-white">
+                        <i class="fas fa-folder-open mr-3"></i>
+                        Voir tous nos projets 
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Méthodologie -->
+        <section id="process" class="py-28 px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Notre Méthodologie</h2>
+                <p class="text-gray-400 text-xl max-w-3xl mx-auto">
+                    Un processus structuré en 5 étapes pour garantir le succès de votre projet
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="text-6xl font-bold text-blue-500/20 mb-4">01</div>
+                        <h3 class="text-2xl font-bold mb-4">Analyse & Conception</h3>
+                        <p class="text-gray-400 mb-6">
+                            Nous étudions vos besoins, analysons votre marché et concevons une solution sur-mesure adaptée à vos objectifs.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+                                Audit des besoins techniques
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+                                Spécifications fonctionnelles
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+                                Architecture technique
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-blur p-8 rounded-2xl">
+                        <i class="fas fa-search text-5xl text-blue-500 mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Livrables</h4>
+                        <p class="text-gray-400">Cahier des charges, wireframes, planning détaillé</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="card-blur p-8 rounded-2xl">
+                        <i class="fas fa-code text-5xl text-emerald-500 mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Livrables</h4>
+                        <p class="text-gray-400">Code source, documentation technique, tests unitaires</p>
+                    </div>
+                    <div>
+                        <div class="text-6xl font-bold text-emerald-500/20 mb-4">02</div>
+                        <h3 class="text-2xl font-bold mb-4">Développement Agile</h3>
+                        <p class="text-gray-400 mb-6">
+                            Nous développons votre solution en cycles itératifs avec des livraisons régulières et des revues fréquentes.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-emerald-500 mr-3"></i>
+                                Méthodologie Scrum/Agile
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-emerald-500 mr-3"></i>
+                                Développement itératif
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-emerald-500 mr-3"></i>
+                                Tests continus
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="text-6xl font-bold text-purple-500/20 mb-4">03</div>
+                        <h3 class="text-2xl font-bold mb-4">Qualité & Déploiement</h3>
+                        <p class="text-gray-400 mb-6">
+                            Nous assurons la qualité de votre solution et la déployons dans votre environnement de production.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-purple-500 mr-3"></i>
+                                Tests approfondis
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-purple-500 mr-3"></i>
+                                Déploiement sécurisé
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check-circle text-purple-500 mr-3"></i>
+                                Formation utilisateurs
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-blur p-8 rounded-2xl">
+                        <i class="fas fa-rocket text-5xl text-purple-500 mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Livrables</h4>
+                        <p class="text-gray-400">Solution déployée, documentation utilisateur, formation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-28 px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-8">Prêt à transformer votre vision en réalité ?</h2>
+                        <p class="text-gray-300 text-xl mb-8">
+                            Discutons de votre projet lors d'un appel découverte gratuit. Pas de pression, juste des conseils experts.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Téléphone</div>
+                                    <div class="text-lg font-semibold">+213 7 95 71 90 39</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-emerald-500"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Email</div>
+                                    <div class="text-lg font-semibold">x.code.x.0101@gmail.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-purple-500"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Disponibilité</div>
+                                    <div class="text-lg font-semibold">samedi-jeudi : 9h-18h</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-blur p-10 rounded-3xl">
+                        <h3 class="text-2xl font-bold mb-8">Parlez-nous de votre projet</h3>
+                        
+                        <!-- Message de succès (caché par défaut) -->
+                        <div id="successMessage" class="hidden mb-8 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-emerald-500 text-2xl mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-emerald-400">Message envoyé avec succès !</h4>
+                                    <p class="text-emerald-300 text-sm mt-1">Nous vous répondrons dans les 24 heures.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message d'erreur (caché par défaut) -->
+                        <div id="errorMessage" class="hidden mb-8 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-500 text-2xl mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-red-400">Erreur d'envoi</h4>
+                                    <p class="text-red-300 text-sm mt-1" id="errorText">Veuillez réessayer plus tard.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form class="space-y-6" id="contactForm">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <input type="text" 
+                                        id="user_name" 
+                                        name="user_name" 
+                                        placeholder="Nom complet *" 
+                                        required
+                                        class="w-full bg-slate-800 border border-gray-700 p-4 rounded-lg focus:outline-none focus:border-blue-500 transition input-field">
+                                    <div class="text-xs text-red-400 mt-1 hidden" id="nameError">Veuillez entrer votre nom complet</div>
+                                </div>
+                                
+                                <div>
+                                    <input type="email" 
+                                        id="user_email" 
+                                        name="user_email" 
+                                        placeholder="Email professionnel *" 
+                                        required
+                                        class="w-full bg-slate-800 border border-gray-700 p-4 rounded-lg focus:outline-none focus:border-blue-500 transition input-field">
+                                    <div class="text-xs text-red-400 mt-1 hidden" id="emailError">Veuillez entrer un email valide</div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <input type="text" 
+                                    id="company" 
+                                    name="company" 
+                                    placeholder="Entreprise (optionnel)" 
+                                    class="w-full bg-slate-800 border border-gray-700 p-4 rounded-lg focus:outline-none focus:border-blue-500 transition input-field">
+                            </div>
+                            
+                            <div>
+                                <select id="project_type" 
+                                    name="project_type" 
+                                    class="w-full bg-slate-800 border border-gray-700 p-4 rounded-lg focus:outline-none focus:border-blue-500 transition input-field">
+                                    <option value="">Type de projet *</option>
+                                    <option value="Application Web">Application Web</option>
+                                    <option value="Application Mobile">Application Mobile</option>
+                                    <option value="Logiciel Métier">Logiciel Métier</option>
+                                    <option value="Conseil & Audit">Conseil & Audit</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                                <div class="text-xs text-red-400 mt-1 hidden" id="projectTypeError">Veuillez sélectionner un type de projet</div>
+                            </div>
+                            
+                            <div>
+                                <textarea rows="4" 
+                                    id="message" 
+                                    name="message" 
+                                    placeholder="Décrivez votre projet... *" 
+                                    required
+                                    class="w-full bg-slate-800 border border-gray-700 p-4 rounded-lg focus:outline-none focus:border-blue-500 transition input-field"></textarea>
+                                <div class="text-xs text-red-400 mt-1 hidden" id="messageError">Veuillez décrire votre projet</div>
+                            </div>
+                            
+                            <!-- Estimation du budget -->
+                            <div>
+                                <label class="block text-gray-400 mb-2">Budget estimé (optionnel)</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="budget" value=" < 50 000 DA" class="mr-2">
+                                        <span class="text-sm">&lt;  50 000 DA</span>
+                                    </label>
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="budget" value="50 000 DA - 150 000 DA" class="mr-2">
+                                        <span class="text-sm">50 000 DA - 150 000 DA</span>
+                                    </label>
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="budget" value="150 000DA - 800 000 DA " class="mr-2">
+                                        <span class="text-sm">150 000DA - 800 000 DA </span>
+                                    </label>
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="budget" value="> 800 000" class="mr-2">
+                                        <span class="text-sm">&gt;  800 000 DA</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Timeline -->
+                            <div>
+                                <label class="block text-gray-400 mb-2">Délai souhaité (optionnel)</label>
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="timeline" value="Urgent (< 1 mois)" class="mr-2">
+                                        <span class="text-sm">Urgent (&lt; 1 mois)</span>
+                                    </label>
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="timeline" value="Court (1-3 mois)" class="mr-2">
+                                        <span class="text-sm">Court (1-3 mois)</span>
+                                    </label>
+                                    <label class="flex items-center p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                                        <input type="radio" name="timeline" value="Flexible (> 3 mois)" class="mr-2">
+                                        <span class="text-sm">Flexible (&gt; 3 mois)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start pt-2">
+                                <input type="checkbox" id="consent" name="consent" required class="mt-1 mr-3">
+                                <label for="consent" class="text-sm text-gray-400">
+                                    J'accepte que mes données personnelles soient utilisées pour traiter ma demande. *
+                                </label>
+                            </div>
+                            <div class="text-xs text-red-400 mt-1 hidden" id="consentError">Veuillez accepter les conditions</div>
+                            
+                            <button type="submit" 
+                                id="submitBtn"
+                                class="w-full bg-gradient-to-r from-blue-600 to-blue-700 py-4 rounded-lg font-bold text-xl hover:opacity-90 transition shadow-xl shadow-blue-500/30 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span id="buttonText">
+                                    <i class="fas fa-paper-plane mr-3"></i>
+                                    Envoyer la demande
+                                </span>
+                                <div id="buttonLoader" class="hidden loader ml-3"></div>
+                            </button>
+                        </form>
+                        
+                        <p class="text-gray-500 text-sm text-center mt-6">
+                            <i class="fas fa-lock mr-1"></i> Vos données sont sécurisées et ne seront pas partagées
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="text-2xl font-bold mb-6">
+                        <span class="gradient-text">XCODEX</span>
+                        <span class="text-white">.</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Votre partenaire en développement digital. Innovation, qualité et performance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Développement Web</a></li>
+                        <li><a href="#" class="hover:text-white transition">Applications Mobile</a></li>
+                        <li><a href="#" class="hover:text-white transition">Logiciels Métiers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Maintenance & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Entreprise</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">À propos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Équipe</a></li>
+                        <li><a href="#" class="hover:text-white transition">Carrières</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/company/xcodex/" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2024 Xcodex. Tous droits réservés.
+                </p>
+                <div class="flex space-x-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="hover:text-white transition">Politique de confidentialité</a>
+                    <a href="#" class="hover:text-white transition">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour détails projet -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-content absolute inset-4 md:inset-20 bg-slate-900 rounded-2xl overflow-hidden card-blur">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-white z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalContent" class="h-full overflow-y-auto p-6">
+                <!-- Contenu chargé dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des projets
+        const projectsData = [
+            {
+                id: 'wasteno',
+                title: 'WASTENO — Application de Gestion des Déchets',
+                category: 'mobile',
+                description: 'Application mobile complète pour la gestion intelligente des déchets. Intégration de logique backend, conception de base de données et Firebase pour optimiser la collecte et le monitoring environnemental.',
+                longDescription: 'WASTENO est une application mobile innovante conçue pour transformer la gestion des déchets. Elle permet aux utilisateurs de signaler les déchets, planifier des collectes, et suivre l\'impact environnemental de leurs actions. L\'application intègre un système de géolocalisation pour optimiser les itinéraires de collecte et une interface intuitive pour la gestion des déchets par catégorie.',
+                technologies: ['Java', 'XML', 'Firebase', 'Google Maps API'],
+                duration: '4 mois',
+                team: '2 développeurs',
+                features: [
+                    'Signalement de déchets en temps réel',
+                    'Optimisation des itinéraires de collecte',
+                    'Suivi environnemental personnalisé',
+                    'Système de récompenses éco-responsables',
+                    'Tableau de bord analytique'
+                ],
+                results: [
+                    'Réduction de 40% du temps de collecte',
+                    'Augmentation de 60% du recyclage',
+                    'Satisfaction client de 95%'
+                ]
+            },
+            {
+                id: 'coursplus',
+                title: 'COURS++ — Plateforme d\'Éducation en Ligne',
+                category: 'web',
+                description: 'Plateforme éducative algérienne offrant des cours à distance avec interaction enseignants-étudiants et support multilingue en Flutter.',
+                longDescription: 'COURS++ est une plateforme éducative révolutionnaire conçue pour démocratiser l\'accès à l\'éducation en Algérie. La plateforme permet aux enseignants de créer des cours interactifs, aux étudiants de suivre des formations à leur rythme, et inclut des fonctionnalités avancées comme les chats en direct, les évaluations automatiques et le support multilingue.',
+                technologies: ['Dart/Flutter', 'Firebase', 'Node.js', 'MongoDB'],
+                duration: '6 mois',
+                team: '4 développeurs',
+                features: [
+                    'Cours interactifs en temps réel',
+                    'Système de chat intégré',
+                    'Évaluations automatiques',
+                    'Support multilingue (Français/Arabe)',
+                    'Tableau de bord analytique pour enseignants'
+                ],
+                results: [
+                    
+                    'Taux de complétion de 85%',
+                    'Note moyenne de 4.8/5'
+                ]
+            },
+            {
+                id: 'idsbags',
+                title: 'IDS BAGS — Plateforme E-commerce Complète',
+                category: 'software',
+                description: 'Architecture et implémentation d\'une plateforme e-commerce complète spécialisée dans les sacs, avec frontend React, backend Django REST API et PostgreSQL.',
+                longDescription: 'IDS BAGS est une plateforme e-commerce sophistiquée spécialisée dans la vente de sacs de qualité. La solution inclut un système de gestion d\'inventaire avancé, un moteur de recherche intelligent, un système de paiement sécurisé, et des fonctionnalités de recommandation basées sur l\'IA. L\'architecture modulaire permet une scalabilité optimale.',
+                technologies: ['React', 'Python/Django', 'PostgreSQL', 'AWS', 'Docker'],
+                duration: '3 mois',
+                team: '3 développeurs',
+                features: [
+                    'Catalogue produit avec filtres avancés',
+                    'Gestion d\'inventaire en temps réel',
+                    'Tableau de bord administrateur complet'
+                ],
+                results: [
+                    'Temps de chargement réduit de 70%',
+                    'Conversion augmentée de 45%',
+                    'Satisfaction client de 98%'
+                ]
+            },
+            {
+                id: 'client_industrielle',
+                title: 'Application de Gestion des incidents',
+                category: 'mobile',
+                description: 'Développement d\'une solution de gestion des incidents évolutive, avec des services backend basés sur Django et PostgreSQL. Elle prend en charge les clients web et mobiles.',
+                longDescription: 'Solution complète de gestion des incidents pour client industriel avec interface React Native mobile et dashboard web React. Architecture microservices avec Django REST API et PostgreSQL.',
+                technologies: ['REACT', 'REACT NATIVE', 'POSTGRESQL', 'PYTHON/DJANGO', 'Django REST API', 'nginx'],
+                duration: '6 mois',
+                team: '3 développeurs',
+                features: [
+                    'Signalement d\'incidents en temps réel',
+                    'Dashboard analytique avancé',
+                    'Notifications push',
+                    'Gestion des priorités',
+                    'Rapports automatisés'
+                ],
+                results: [
+                    'Réduction de 60% du temps de résolution',
+                    'Augmentation de 75% de la satisfaction',
+                    'Automatisation de 80% des rapports'
+                ]
+            }
+        ];
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Navigation vers le catalogue
+        function showCatalogue() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('cataloguePage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            loadCatalogueProjects();
+        }
+        
+        // Retour à la page principale
+        function goBack() {
+            document.getElementById('cataloguePage').classList.add('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+        
+        // Charger les projets dans le catalogue
+        function loadCatalogueProjects() {
+            const container = document.getElementById('fullProjectsGrid');
+            container.innerHTML = '';
+            
+            projectsData.forEach(project => {
+                const projectCard = createProjectCard(project, true);
+                container.appendChild(projectCard);
+            });
+            
+            // Mettre à jour le compteur
+            document.getElementById('projectCount').textContent = projectsData.length;
+            
+            // Initialiser les filtres du catalogue
+            initCatalogueFilters();
+        }
+        
+        // Créer une carte de projet
+        function createProjectCard(project, isCatalogue = false) {
+            const card = document.createElement('div');
+            card.className = 'project-card card-blur rounded-2xl overflow-hidden';
+            card.setAttribute('data-category', project.category);
+            card.setAttribute('data-id', project.id);
+            
+            // Déterminer la couleur en fonction de la catégorie
+            let colorClass, colorBg, icon;
+            switch(project.category) {
+                case 'mobile':
+                    colorClass = 'blue';
+                    colorBg = 'from-blue-500/20 to-purple-500/20';
+                    icon = 'fas fa-mobile-alt';
+                    break;
+                case 'web':
+                    colorClass = 'emerald';
+                    colorBg = 'from-emerald-500/20 to-blue-500/20';
+                    icon = 'fas fa-globe';
+                    break;
+                case 'software':
+                    colorClass = 'purple';
+                    colorBg = 'from-purple-500/20 to-pink-500/20';
+                    icon = 'fas fa-cogs';
+                    break;
+            }
+            
+            card.innerHTML = `
+                <div class="relative h-64 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br ${colorBg} flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                                <i class="${icon} text-2xl text-white"></i>
+                            </div>
+                            <span class="text-white font-bold text-lg">${project.title.split('—')[0].trim()}</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <span class="px-3 py-1 rounded-full bg-${colorClass}-500 text-xs font-medium">
+                            ${project.category.toUpperCase()}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-bold mb-3">${project.title}</h3>
+                    <p class="text-gray-400 mb-6">
+                        ${isCatalogue ? (project.longDescription || project.description).substring(0, 150) + '...' : project.description}
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        ${project.technologies.map(tech => 
+                            `<span class="tech-tag px-3 py-1 rounded-full text-xs">${tech}</span>`
+                        ).join('')}
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <button onclick="openProjectDetails('${project.id}')" class="text-${colorClass}-400 font-semibold hover:text-${colorClass}-300 transition flex items-center group">
+                            ${isCatalogue ? 'Voir les détails' : 'Étude de cas complète'}
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                        <div class="text-sm text-gray-500">
+                            ${project.duration} • ${project.team}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        // Initialiser les filtres du catalogue
+        function initCatalogueFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn-cat');
+            const projects = document.querySelectorAll('.project-card');
+            const searchInput = document.getElementById('searchProjects');
+            const sortSelect = document.getElementById('sortProjects');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                        btn.classList.add('bg-slate-800', 'text-gray-300');
+                    });
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    this.classList.remove('bg-slate-800', 'text-gray-300');
+                    this.classList.add('bg-blue-600', 'text-white');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    filterProjects(filter);
+                });
+            });
+            
+            // Recherche
+            searchInput.addEventListener('input', function() {
+                filterProjects();
+            });
+            
+            // Tri
+            sortSelect.addEventListener('change', function() {
+                sortProjects(this.value);
+            });
+        }
+        
+        // Filtrer les projets
+        function filterProjects(categoryFilter = null) {
+            const searchTerm = document.getElementById('searchProjects').value.toLowerCase();
+            const activeFilter = categoryFilter || document.querySelector('.filter-btn-cat.active')?.getAttribute('data-filter') || 'all';
+            
+            document.querySelectorAll('.project-card').forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                const matchesCategory = activeFilter === 'all' || category === activeFilter;
+                const matchesSearch = !searchTerm || 
+                    title.includes(searchTerm) || 
+                    description.includes(searchTerm);
+                
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+            
+            // Mettre à jour le compteur
+            const visibleCount = document.querySelectorAll('.project-card[style*="block"]').length;
+            document.getElementById('projectCount').textContent = visibleCount;
+        }
+        
+        // Trier les projets
+        function sortProjects(criteria) {
+            const container = document.getElementById('fullProjectsGrid');
+            const projects = Array.from(container.children);
+            
+            projects.sort((a, b) => {
+                switch(criteria) {
+                    case 'recent':
+                        return 0;
+                    case 'oldest':
+                        return 0;
+                    case 'name':
+                        const nameA = a.querySelector('h3').textContent;
+                        const nameB = b.querySelector('h3').textContent;
+                        return nameA.localeCompare(nameB);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Réorganiser le DOM
+            projects.forEach(project => container.appendChild(project));
+        }
+        
+        // Ouvrir les détails d'un projet
+        function openProjectDetails(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+            
+            const modal = document.getElementById('projectModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Déterminer la couleur en fonction de la catégorie
+            let colorClass;
+            switch(project.category) {
+                case 'mobile': colorClass = 'blue'; break;
+                case 'web': colorClass = 'emerald'; break;
+                case 'software': colorClass = 'purple'; break;
+            }
+            
+            modalContent.innerHTML = `
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-8">
+                        <span class="px-4 py-2 rounded-full bg-${colorClass}-500 text-white text-sm font-medium">
+                            ${project.category.toUpperCase()}
+                        </span>
+                    </div>
+                    
+                    <h2 class="text-4xl font-bold mb-6">${project.title}</h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-8 mb-12">
+                        <div class="col-span-2">
+                            <h3 class="text-2xl font-bold mb-4">Description</h3>
+                            <p class="text-gray-300 mb-6">${project.longDescription || project.description}</p>
+                            
+                            ${project.features ? `
+                            <h3 class="text-2xl font-bold mb-4">Fonctionnalités Principales</h3>
+                            <ul class="space-y-3 mb-8">
+                                ${project.features.map(feature => 
+                                    `<li class="flex items-center text-gray-300">
+                                        <i class="fas fa-check text-${colorClass}-500 mr-3"></i>
+                                        ${feature}
+                                    </li>`
+                                ).join('')}
+                            </ul>` : ''}
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="card-blur p-6 rounded-xl">
+                                <h4 class="text-xl font-bold mb-4">Détails du Projet</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Durée</span>
+                                        <span class="font-semibold">${project.duration}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Équipe</span>
+                                        <span class="font-semibold">${project.team}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Catégorie</span>
+                                        <span class="font-semibold">${project.category}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-blur p-6 rounded-xl">
+                                <h4 class="text-xl font-bold mb-4">Technologies</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${project.technologies.map(tech => 
+                                        `<span class="px-3 py-1 rounded-full bg-${colorClass}-500/10 text-${colorClass}-400 border border-${colorClass}-500/30 text-sm">${tech}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${project.results ? `
+                    <div class="card-blur p-8 rounded-xl">
+                        <h3 class="text-2xl font-bold mb-6">Résultats & Impact</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            ${project.results.map(result => `
+                                <div class="text-center">
+                                    <div class="text-${colorClass}-400 text-3xl font-bold mb-2">${result.split(' ')[0]}</div>
+                                    <div class="text-gray-300">${result.split(' ').slice(1).join(' ')}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>` : ''}
+                    
+                    <div class="mt-12 text-center">
+                        <button onclick="closeProjectModal()" class="px-8 py-3 rounded-lg bg-${colorClass}-600 hover:bg-${colorClass}-700 transition text-white font-bold">
+                            Retour au catalogue
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+        
+        // Fermer le modal
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        // ========== GESTION DU FORMULAIRE DE CONTACT AVEC EMAILJS ==========
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion du formulaire de contact avec EmailJS
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const buttonText = document.getElementById('buttonText');
+            const buttonLoader = document.getElementById('buttonLoader');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            // Références aux champs
+            const nameInput = document.getElementById('user_name');
+            const emailInput = document.getElementById('user_email');
+            const projectTypeSelect = document.getElementById('project_type');
+            const messageTextarea = document.getElementById('message');
+            const consentCheckbox = document.getElementById('consent');
+            
+            // Validation en temps réel
+            function validateField(field, type = 'text') {
+                const value = field.value.trim();
+                const errorId = field.id + 'Error';
+                const errorElement = document.getElementById(errorId);
+                
+                if (field.hasAttribute('required') && !value) {
+                    field.classList.remove('input-valid');
+                    field.classList.add('input-invalid');
+                    if (errorElement) errorElement.classList.remove('hidden');
+                    return false;
+                }
+                
+                if (type === 'email' && value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        field.classList.remove('input-valid');
+                        field.classList.add('input-invalid');
+                        if (errorElement) {
+                            errorElement.textContent = 'Email invalide';
+                            errorElement.classList.remove('hidden');
+                        }
+                        return false;
+                    }
+                }
+                
+                // Cas spécial pour la checkbox
+                if (field.type === 'checkbox' && !field.checked) {
+                    field.classList.add('input-invalid');
+                    if (errorElement) errorElement.classList.remove('hidden');
+                    return false;
+                }
+                
+                field.classList.remove('input-invalid');
+                if (value) field.classList.add('input-valid');
+                if (errorElement) errorElement.classList.add('hidden');
+                return true;
+            }
+            
+            // Écouteurs d'événements pour la validation
+            nameInput.addEventListener('blur', () => validateField(nameInput));
+            emailInput.addEventListener('blur', () => validateField(emailInput, 'email'));
+            projectTypeSelect.addEventListener('change', () => validateField(projectTypeSelect));
+            messageTextarea.addEventListener('blur', () => validateField(messageTextarea));
+            consentCheckbox.addEventListener('change', () => validateField(consentCheckbox));
+            
+            // Validation complète du formulaire
+            function validateForm() {
+                let isValid = true;
+                
+                isValid = validateField(nameInput) && isValid;
+                isValid = validateField(emailInput, 'email') && isValid;
+                isValid = validateField(projectTypeSelect) && isValid;
+                isValid = validateField(messageTextarea) && isValid;
+                isValid = validateField(consentCheckbox) && isValid;
+                
+                return isValid;
+            }
+            
+            // Gérer la soumission du formulaire
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Masquer les messages précédents
+                successMessage.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                
+                // Valider le formulaire
+                if (!validateForm()) {
+                    errorText.textContent = 'Veuillez corriger les erreurs dans le formulaire';
+                    errorMessage.classList.remove('hidden');
+                    errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                
+                // Désactiver le bouton et afficher le loader
+                submitBtn.disabled = true;
+                buttonText.classList.add('hidden');
+                buttonLoader.classList.remove('hidden');
+                
+                // Récupérer les données du formulaire
+                const formData = {
+                    user_name: nameInput.value.trim(),
+                    user_email: emailInput.value.trim(),
+                    company: document.getElementById('company').value.trim() || 'Non spécifié',
+                    project_type: projectTypeSelect.value,
+                    message: messageTextarea.value.trim(),
+                    budget: document.querySelector('input[name="budget"]:checked')?.value || 'Non spécifié',
+                    timeline: document.querySelector('input[name="timeline"]:checked')?.value || 'Non spécifié',
+                    submission_date: new Date().toLocaleDateString('fr-FR', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }),
+                    page_url: window.location.href
+                };
+                
+                try {
+                    // Envoyer l'email via EmailJS
+                    // IMPORTANT: Vous devez configurer EmailJS avec vos identifiants
+                    // 1. Créez un compte sur https://www.emailjs.com
+                    // 2. Créez un service email (Gmail recommandé)
+                    // 3. Créez un template d'email
+                    // 4. Remplacez les valeurs ci-dessous par vos identifiants
+                    
+                    const response = await emailjs.send(
+                        'service_1nhklbl', // Remplacez par votre Service ID
+                        'template_md90w0p', // Remplacez par votre Template ID
+                        {
+                            to_email: 'x.code.x.0101@gmail.com', // Votre email de réception
+                            from_name: formData.user_name,
+                            from_email: formData.user_email,
+                            company: formData.company,
+                            project_type: formData.project_type,
+                            message: formData.message,
+                            budget: formData.budget,
+                            timeline: formData.timeline,
+                            submission_date: formData.submission_date,
+                            page_url: formData.page_url
+                        }
+                    );
+                    
+                    console.log('Email envoyé avec succès:', response);
+                    
+                    // Afficher le message de succès
+                    successMessage.classList.remove('hidden');
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Réinitialiser le formulaire après un délai
+                    setTimeout(() => {
+                        contactForm.reset();
+                        
+                        // Réinitialiser les styles de validation
+                        document.querySelectorAll('.input-field').forEach(field => {
+                            field.classList.remove('input-valid', 'input-invalid');
+                        });
+                        
+                        // Cacher le message de succès après 5 secondes
+                        setTimeout(() => {
+                            successMessage.classList.add('hidden');
+                        }, 5000);
+                        
+                    }, 2000);
+                    
+                    // Sauvegarder dans localStorage pour éviter les doublons
+                    localStorage.setItem('lastFormSubmission', Date.now());
+                    
+                } catch (error) {
+                    console.error('Erreur lors de l\'envoi:', error);
+                    
+                    // Afficher un message d'erreur
+                    errorText.textContent = 'Une erreur est survenue. Vous pouvez nous envoyer un email directement à x.code.x.0101@gmail.com';
+                    errorMessage.classList.remove('hidden');
+                    errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                } finally {
+                    // Réactiver le bouton
+                    submitBtn.disabled = false;
+                    buttonText.classList.remove('hidden');
+                    buttonLoader.classList.add('hidden');
+                }
+            });
+            
+            // Pré-remplir l'email de l'utilisateur si disponible
+            emailInput.addEventListener('focus', function() {
+                if (!this.value) {
+                    const savedEmail = localStorage.getItem('userEmail');
+                    if (savedEmail) {
+                        this.value = savedEmail;
+                        validateField(this, 'email');
+                    }
+                }
+            });
+            
+            // Sauvegarder l'email pour les futures utilisations
+            emailInput.addEventListener('blur', function() {
+                if (this.value && validateField(this, 'email')) {
+                    localStorage.setItem('userEmail', this.value);
+                }
+            });
+            
+            // Vérifier si une soumission récente a été faite
+            const lastSubmission = localStorage.getItem('lastFormSubmission');
+            if (lastSubmission) {
+                const timeDiff = Date.now() - parseInt(lastSubmission);
+                const minutesDiff = timeDiff / (1000 * 60);
+                
+                if (minutesDiff < 5) {
+                    submitBtn.disabled = true;
+                    buttonText.textContent = 'Envoyé récemment';
+                    buttonText.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        buttonText.innerHTML = '<i class="fas fa-paper-plane mr-3"></i>Envoyer la demande';
+                    }, 300000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
